@@ -1,0 +1,68 @@
+class Solution {
+public:
+    int maximumSaleItems(vector<vector<int>>& items, int budget) {
+        int n = items.size();
+
+        int maxFactor = 0;
+        int minPrice = INT_MAX;
+
+        for (auto &item : items) {
+            maxFactor = max(maxFactor, item[0]);
+            minPrice = min(minPrice, item[1]);
+        }
+
+        // Count frequency of each factor
+        vector<int> freq(maxFactor + 1, 0);
+
+        for (auto &item : items) {
+            freq[item[0]]++;
+        }
+
+        // bonus[p] = number of free-item opportunities
+        // available from items having price p
+        map<int, long long> bonus;
+
+        for (auto &item : items) {
+            int factor = item[0];
+            int price = item[1];
+
+            int cnt = 0;
+
+            // Count all item types whose factor
+            // is divisible by current factor
+            for (int x = factor; x <= maxFactor; x += factor) {
+                cnt += freq[x];
+            }
+
+            // Exclude the item itself
+            cnt--;
+
+            bonus[price] += cnt;
+        }
+
+        long long ans = 0;
+        long long remaining = budget;
+
+        // A free-copy opportunity is beneficial
+        // when its price is at most 2 * minimum price
+        for (auto &[price, count] : bonus) {
+            if (price > 2LL * minPrice) {
+                break;
+            }
+
+            long long canBuy = remaining / price;
+            long long take = min(count, canBuy);
+
+            // Each purchase gives:
+            // 1 purchased copy + 1 free copy
+            ans += 2 * take;
+
+            remaining -= take * price;
+        }
+
+        // Spend remaining budget on cheapest item
+        ans += remaining / minPrice;
+
+        return (int)ans;
+    }
+};
