@@ -1,0 +1,50 @@
+
+
+
+Output: true
+Explanation: The diagram clearly shows a cycle 0 -> 1 -> 2 -> 0.
+Input: adj[][] = [[1, 2], [2], [3], []]
+
+
+Output: false
+Explanation: The graph does not contain any cycle.
+Constraints:
+
+1 ≤ adj.size() ≤ 105
+0 ≤ adj[i][j] < adj.size()
+Expected Complexities
+Company Tags
+FlipkartAmazonMicrosoftSamsungMakeMyTripOracleGoldman SachsAdobeBankBazaarRockstandNPCI
+Topic Tags
+Related Interview Experiences
+Related Articles
+Experienced techie? NPCI wants to hear from you. Submit your resume and get a chance to interview with India's digital payments leader.
+
+Apply Now
+NPCI
+C++ (17)
+
+
+
+
+  
+Output Window
+Compilation Error
+Ask Yogi Bot
+./Driver.cpp: In function 'int main()':
+./Driver.cpp:45:32: error: no matching function for call to 'Solution::isCyclic(std::vector<std::vector<int> >&)'
+   45 |         bool ans = obj.isCyclic(adj);
+      |                    ~~~~~~~~~~~~^~~~~
+In file included from ./Driver.cpp:4:
+./Solution.cpp:28:10: note: candidate: 'bool Solution::isCyclic(int, std::vector<std::vector<int> >&)'
+   28 |     bool isCyclic(int V, vector<vector<int>> &adj) {
+      |          ^~~~~~~~
+./Solution.cpp:28:10: note:...
+
+Geek Tip:
+Make sure you are using the correct keywords, semicolons, indentation in your code.
+Make sure that your function is returning a value as per the given return type.
+Reset the IDE using the second button on the top right corner if the editor is misbehaving.
+
+Custom Input
+If you are facing any issue on this page. Please let us know.
