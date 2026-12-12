@@ -1,0 +1,23 @@
+
+class Solution {
+public:
+    long long maxProduct(vector<int>& nums) {
+        
+        sort(nums.begin(), nums.end());
+
+        int n = nums.size();
+
+        long long ans = LLONG_MIN;
+
+        // Find the best product using +100000
+        ans = max(ans, 100000LL * nums[n-1] * nums[n-2]);
+        ans = max(ans, 100000LL * nums[0] * nums[1]);
+
+        // Find the best product using -100000
+        ans = max(ans, -100000LL * nums[n-1] * nums[0]);
+        ans = max(ans, -100000LL * nums[0] * nums[1]);
+        ans = max(ans, -100000LL * nums[n-1] * nums[n-2]);
+
+        return ans;
+    }
+};
