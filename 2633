@@ -1,0 +1,41 @@
+#include <vector>
+#include <algorithm>
+#include <limits>
+
+using namespace std;
+
+class Solution {
+public:
+    long long minimumCost(vector<int>& nums, vector<int>& cost, int k) {
+        int n = static_cast<int>(nums.size());
+        vector<long long> prefNums(n + 1, 0);
+        vector<long long> prefCost(n + 1, 0);
+
+        for (int i = 0; i < n; ++i) {
+            prefNums[i + 1] = prefNums[i] + nums[i];
+            prefCost[i + 1] = prefCost[i] + cost[i];
+        }
+
+        const long long INF = numeric_limits<long long>::max() / 4;
+        // dp[i] = min cost to partition nums[0..i-1]
+        vector<long long> dp(n + 1, INF);
+        dp[0] = 0;
+
+        // Standard O(n^2) / O(n^3) check: for each split point i,
+        // compute exact cost of all subarrays up to i using their 1-based index j.
+        // Wait: for exact O(n^2) suffix DP with k * j:
+        vector<long long> suffixDp(n + 1, INF);
+        suffixDp[n] = 0;
+
+        for (int i = n - 1; i >= 0; --i) {
+            for (int r = i; r < n; ++r) {
+                long long firstSubarray = (prefNums[r + 1] + static_cast<long long>(k)) *
+                                         (prefCost[r + 1] - prefCost[i]);
+                long long restShift = static_cast<long long>(k) * (prefCost[n] - prefCost[r + 1]);
+                suffixDp[i] = min(suffixDp[i], firstSubarray + restShift + suffixDp[r + 1]);
+            }
+        }
+
+        return suffixDp[0];
+    }
+};
