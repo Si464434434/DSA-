@@ -1,0 +1,22 @@
+#include <array>
+#include <string>
+
+class Solution {
+public:
+    long long appealSum(const std::string& s) {
+        std::array<int, 26> last_pos;
+        last_pos.fill(-1);
+
+        long long curr_appeal = 0;
+        long long total = 0;
+
+        for (int i = 0; i < static_cast<int>(s.size()); ++i) {
+            int c = s[i] - 'a';
+            curr_appeal += i - last_pos[c];
+            last_pos[c] = i;
+            total += curr_appeal;
+        }
+
+        return total;
+    }
+};
