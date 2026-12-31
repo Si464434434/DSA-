@@ -1,0 +1,24 @@
+#include <vector>
+#include <deque>
+
+using namespace std;
+
+class Solution {
+public:
+    vector<int> rotation(int n) {
+        deque<int> dq;
+
+        for (int k = n; k >= 1; --k) {
+            dq.push_front(k);
+
+            int rotations = k % static_cast<int>(dq.size());
+            for (int i = 0; i < rotations; ++i) {
+                int backVal = dq.back();
+                dq.pop_back();
+                dq.push_front(backVal);
+            }
+        }
+
+        return vector<int>(dq.begin(), dq.end());
+    }
+};
